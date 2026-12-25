@@ -1,0 +1,1080 @@
+{
+  "meta": {
+    "schema_version": "1.1.0",
+    "generated_at": "2026-12-24T03:44:14Z",
+    "dataset_name": "UCI Diabetes AIM-94",
+    "random_state": 42,
+    "target_definition": "next_bg_mg_dl < 70.0",
+    "strict_temporal_rule": "event_timestamp < T",
+    "overlap_threshold": 30
+  },
+  "valid_breakdown": {
+    "glucose_rows": 12776,
+    "insulin_rows": 13516,
+    "other_rows": 1085
+  },
+  "funnel": [
+    {
+      "stage": "raw_rows",
+      "label": "Baris Mentah Arsip",
+      "count": 29330,
+      "pct_of_raw": 100.0
+    },
+    {
+      "stage": "valid_rows",
+      "label": "Baris Valid Pasca Audit",
+      "count": 27377,
+      "pct_of_raw": 93.34
+    },
+    {
+      "stage": "patient_units",
+      "label": "Unit Pasien Terkonsolidasi",
+      "count": 52,
+      "pct_of_raw": null
+    },
+    {
+      "stage": "labeled_instances",
+      "label": "Instance Berlabel (< T)",
+      "count": 12724,
+      "pct_of_raw": null
+    }
+  ],
+  "target_summary": {
+    "total_instances": 12724,
+    "positive_count": 1442,
+    "negative_count": 11282,
+    "positive_rate": 0.1133
+  },
+  "split_summary": {
+    "strategy": "StratifiedGroupKFold_Fold0_80_20",
+    "random_state": 42,
+    "train_units": 42,
+    "holdout_units": 10,
+    "train_unit_ids": [
+      "U01",
+      "U02",
+      "U03",
+      "U04",
+      "U05",
+      "U06",
+      "U07",
+      "U08",
+      "U09",
+      "U11",
+      "U12",
+      "U14",
+      "U15",
+      "U17",
+      "U18",
+      "U19",
+      "U20",
+      "U21",
+      "U24",
+      "U25",
+      "U26",
+      "U27",
+      "U28",
+      "U29",
+      "U30",
+      "U34",
+      "U35",
+      "U36",
+      "U37",
+      "U39",
+      "U40",
+      "U41",
+      "U42",
+      "U43",
+      "U44",
+      "U45",
+      "U46",
+      "U47",
+      "U48",
+      "U50",
+      "U51",
+      "U52"
+    ],
+    "holdout_unit_ids": [
+      "U10",
+      "U13",
+      "U16",
+      "U22",
+      "U23",
+      "U31",
+      "U32",
+      "U33",
+      "U38",
+      "U49"
+    ],
+    "train_instances": 10128,
+    "holdout_instances": 2596,
+    "train_positive_rate": 0.1136,
+    "holdout_positive_rate": 0.1121,
+    "overlap_units": 0
+  },
+  "audit_findings": [
+    {
+      "code": "AUD-01",
+      "category": "Tanggal/Waktu Invalid",
+      "description": "Tanggal tidak eksis atau format baris tanggal/jam rusak (termasuk pecahan baris).",
+      "affected_rows": 45,
+      "action": "Dihapus saat parsing timestamp"
+    },
+    {
+      "code": "AUD-02",
+      "category": "Kode Tak Terdokumentasi",
+      "description": "Kode kejadian di luar kamus UCI AIM-94 (kode 0, 4, 36, 56).",
+      "affected_rows": 154,
+      "action": "Dihapus dari deret kejadian"
+    },
+    {
+      "code": "AUD-03",
+      "category": "Nilai Non-Numerik Tak Valid",
+      "description": "Nilai rusak tidak dapat diinterpretasikan (\"0'''\").",
+      "affected_rows": 1,
+      "action": "Dihapus saat konversi numerik"
+    },
+    {
+      "code": "AUD-04",
+      "category": "Rekode Nilai Ekstrem Sensor",
+      "description": "Nilai glukometer \"0Hi\" dan \"0Lo\" direkode ke batas pengukuran 600 & 20 mg/dL.",
+      "affected_rows": 7,
+      "action": "Dikodekan ke 600 & 20 (dipertahankan)"
+    },
+    {
+      "code": "AUD-05",
+      "category": "Glukosa di Luar Rentang [20, 600]",
+      "description": "Pengukuran glukosa darah < 20 mg/dL atau > 600 mg/dL.",
+      "affected_rows": 3,
+      "action": "Dihapus sebagai nilai tak fisiologis"
+    },
+    {
+      "code": "AUD-06",
+      "category": "Dosis Insulin > 100 Unit",
+      "description": "Catatan dosis insulin di luar rentang klinis wajar [0, 100] unit.",
+      "affected_rows": 9,
+      "action": "Dihapus sebagai outlier dosis"
+    },
+    {
+      "code": "AUD-07",
+      "category": "Duplikat Identik & Konsolidasi Unit",
+      "description": "Rekaman identik dalam file (7) & lintas file (1734); 70 berkas berbagi >= 30 record identik digabung menjadi 52 unit pasien.",
+      "affected_rows": 1741,
+      "action": "Deduplikasi & penggabungan unit pasien"
+    }
+  ],
+  "patient_units": [
+    {
+      "unit_id": "U01",
+      "merged_files": [
+        "data-01"
+      ],
+      "n_source_files": 1,
+      "record_source": "electronic",
+      "paper_slot_ratio": 0.0987,
+      "valid_rows": 942,
+      "split": "train",
+      "instances": 368,
+      "positive_rate": 0.0734
+    },
+    {
+      "unit_id": "U02",
+      "merged_files": [
+        "data-02",
+        "data-21"
+      ],
+      "n_source_files": 2,
+      "record_source": "paper",
+      "paper_slot_ratio": 1.0,
+      "valid_rows": 1246,
+      "split": "train",
+      "instances": 586,
+      "positive_rate": 0.0563
+    },
+    {
+      "unit_id": "U03",
+      "merged_files": [
+        "data-03",
+        "data-04",
+        "data-05"
+      ],
+      "n_source_files": 3,
+      "record_source": "electronic",
+      "paper_slot_ratio": 0.0016,
+      "valid_rows": 610,
+      "split": "train",
+      "instances": 297,
+      "positive_rate": 0.1246
+    },
+    {
+      "unit_id": "U04",
+      "merged_files": [
+        "data-06"
+      ],
+      "n_source_files": 1,
+      "record_source": "paper",
+      "paper_slot_ratio": 1.0,
+      "valid_rows": 149,
+      "split": "train",
+      "instances": 64,
+      "positive_rate": 0.0
+    },
+    {
+      "unit_id": "U05",
+      "merged_files": [
+        "data-07"
+      ],
+      "n_source_files": 1,
+      "record_source": "paper",
+      "paper_slot_ratio": 1.0,
+      "valid_rows": 242,
+      "split": "train",
+      "instances": 112,
+      "positive_rate": 0.0714
+    },
+    {
+      "unit_id": "U06",
+      "merged_files": [
+        "data-08"
+      ],
+      "n_source_files": 1,
+      "record_source": "electronic",
+      "paper_slot_ratio": 0.0114,
+      "valid_rows": 175,
+      "split": "train",
+      "instances": 138,
+      "positive_rate": 0.0725
+    },
+    {
+      "unit_id": "U07",
+      "merged_files": [
+        "data-09"
+      ],
+      "n_source_files": 1,
+      "record_source": "electronic",
+      "paper_slot_ratio": 0.0049,
+      "valid_rows": 205,
+      "split": "train",
+      "instances": 97,
+      "positive_rate": 0.1237
+    },
+    {
+      "unit_id": "U08",
+      "merged_files": [
+        "data-10"
+      ],
+      "n_source_files": 1,
+      "record_source": "paper",
+      "paper_slot_ratio": 1.0,
+      "valid_rows": 247,
+      "split": "train",
+      "instances": 106,
+      "positive_rate": 0.0094
+    },
+    {
+      "unit_id": "U09",
+      "merged_files": [
+        "data-11",
+        "data-12"
+      ],
+      "n_source_files": 2,
+      "record_source": "electronic",
+      "paper_slot_ratio": 0.0056,
+      "valid_rows": 360,
+      "split": "train",
+      "instances": 105,
+      "positive_rate": 0.2857
+    },
+    {
+      "unit_id": "U10",
+      "merged_files": [
+        "data-13"
+      ],
+      "n_source_files": 1,
+      "record_source": "electronic",
+      "paper_slot_ratio": 0.0133,
+      "valid_rows": 300,
+      "split": "holdout",
+      "instances": 96,
+      "positive_rate": 0.25
+    },
+    {
+      "unit_id": "U11",
+      "merged_files": [
+        "data-14",
+        "data-15",
+        "data-16"
+      ],
+      "n_source_files": 3,
+      "record_source": "electronic",
+      "paper_slot_ratio": 0.0014,
+      "valid_rows": 721,
+      "split": "train",
+      "instances": 209,
+      "positive_rate": 0.201
+    },
+    {
+      "unit_id": "U12",
+      "merged_files": [
+        "data-17"
+      ],
+      "n_source_files": 1,
+      "record_source": "electronic",
+      "paper_slot_ratio": 0.0044,
+      "valid_rows": 228,
+      "split": "train",
+      "instances": 99,
+      "positive_rate": 0.2424
+    },
+    {
+      "unit_id": "U13",
+      "merged_files": [
+        "data-18",
+        "data-19"
+      ],
+      "n_source_files": 2,
+      "record_source": "electronic",
+      "paper_slot_ratio": 0.008,
+      "valid_rows": 499,
+      "split": "holdout",
+      "instances": 216,
+      "positive_rate": 0.162
+    },
+    {
+      "unit_id": "U14",
+      "merged_files": [
+        "data-20"
+      ],
+      "n_source_files": 1,
+      "record_source": "electronic",
+      "paper_slot_ratio": 0.0704,
+      "valid_rows": 995,
+      "split": "train",
+      "instances": 450,
+      "positive_rate": 0.1267
+    },
+    {
+      "unit_id": "U15",
+      "merged_files": [
+        "data-22"
+      ],
+      "n_source_files": 1,
+      "record_source": "electronic",
+      "paper_slot_ratio": 0.0201,
+      "valid_rows": 298,
+      "split": "train",
+      "instances": 102,
+      "positive_rate": 0.1373
+    },
+    {
+      "unit_id": "U16",
+      "merged_files": [
+        "data-23",
+        "data-24"
+      ],
+      "n_source_files": 2,
+      "record_source": "electronic",
+      "paper_slot_ratio": 0.0162,
+      "valid_rows": 493,
+      "split": "holdout",
+      "instances": 178,
+      "positive_rate": 0.236
+    },
+    {
+      "unit_id": "U17",
+      "merged_files": [
+        "data-25"
+      ],
+      "n_source_files": 1,
+      "record_source": "electronic",
+      "paper_slot_ratio": 0.0185,
+      "valid_rows": 108,
+      "split": "train",
+      "instances": 89,
+      "positive_rate": 0.2584
+    },
+    {
+      "unit_id": "U18",
+      "merged_files": [
+        "data-26"
+      ],
+      "n_source_files": 1,
+      "record_source": "paper",
+      "paper_slot_ratio": 1.0,
+      "valid_rows": 483,
+      "split": "train",
+      "instances": 304,
+      "positive_rate": 0.102
+    },
+    {
+      "unit_id": "U19",
+      "merged_files": [
+        "data-27"
+      ],
+      "n_source_files": 1,
+      "record_source": "electronic",
+      "paper_slot_ratio": 0.1522,
+      "valid_rows": 920,
+      "split": "train",
+      "instances": 456,
+      "positive_rate": 0.1053
+    },
+    {
+      "unit_id": "U20",
+      "merged_files": [
+        "data-28"
+      ],
+      "n_source_files": 1,
+      "record_source": "electronic",
+      "paper_slot_ratio": 0.1472,
+      "valid_rows": 951,
+      "split": "train",
+      "instances": 474,
+      "positive_rate": 0.0759
+    },
+    {
+      "unit_id": "U21",
+      "merged_files": [
+        "data-29"
+      ],
+      "n_source_files": 1,
+      "record_source": "electronic",
+      "paper_slot_ratio": 0.2474,
+      "valid_rows": 1229,
+      "split": "train",
+      "instances": 615,
+      "positive_rate": 0.0293
+    },
+    {
+      "unit_id": "U22",
+      "merged_files": [
+        "data-30"
+      ],
+      "n_source_files": 1,
+      "record_source": "electronic",
+      "paper_slot_ratio": 0.6395,
+      "valid_rows": 1179,
+      "split": "holdout",
+      "instances": 590,
+      "positive_rate": 0.0322
+    },
+    {
+      "unit_id": "U23",
+      "merged_files": [
+        "data-31"
+      ],
+      "n_source_files": 1,
+      "record_source": "paper",
+      "paper_slot_ratio": 1.0,
+      "valid_rows": 670,
+      "split": "holdout",
+      "instances": 334,
+      "positive_rate": 0.024
+    },
+    {
+      "unit_id": "U24",
+      "merged_files": [
+        "data-32",
+        "data-33",
+        "data-34",
+        "data-35"
+      ],
+      "n_source_files": 4,
+      "record_source": "electronic",
+      "paper_slot_ratio": 0.0025,
+      "valid_rows": 792,
+      "split": "train",
+      "instances": 311,
+      "positive_rate": 0.0997
+    },
+    {
+      "unit_id": "U25",
+      "merged_files": [
+        "data-36",
+        "data-37"
+      ],
+      "n_source_files": 2,
+      "record_source": "electronic",
+      "paper_slot_ratio": 0.0116,
+      "valid_rows": 519,
+      "split": "train",
+      "instances": 232,
+      "positive_rate": 0.0819
+    },
+    {
+      "unit_id": "U26",
+      "merged_files": [
+        "data-38",
+        "data-39"
+      ],
+      "n_source_files": 2,
+      "record_source": "electronic",
+      "paper_slot_ratio": 0.0151,
+      "valid_rows": 530,
+      "split": "train",
+      "instances": 206,
+      "positive_rate": 0.1262
+    },
+    {
+      "unit_id": "U27",
+      "merged_files": [
+        "data-40"
+      ],
+      "n_source_files": 1,
+      "record_source": "electronic",
+      "paper_slot_ratio": 0.2095,
+      "valid_rows": 105,
+      "split": "train",
+      "instances": 30,
+      "positive_rate": 0.3333
+    },
+    {
+      "unit_id": "U28",
+      "merged_files": [
+        "data-41"
+      ],
+      "n_source_files": 1,
+      "record_source": "paper",
+      "paper_slot_ratio": 1.0,
+      "valid_rows": 494,
+      "split": "train",
+      "instances": 242,
+      "positive_rate": 0.124
+    },
+    {
+      "unit_id": "U29",
+      "merged_files": [
+        "data-42"
+      ],
+      "n_source_files": 1,
+      "record_source": "paper",
+      "paper_slot_ratio": 1.0,
+      "valid_rows": 541,
+      "split": "train",
+      "instances": 253,
+      "positive_rate": 0.2213
+    },
+    {
+      "unit_id": "U30",
+      "merged_files": [
+        "data-43"
+      ],
+      "n_source_files": 1,
+      "record_source": "electronic",
+      "paper_slot_ratio": 0.0034,
+      "valid_rows": 290,
+      "split": "train",
+      "instances": 111,
+      "positive_rate": 0.1261
+    },
+    {
+      "unit_id": "U31",
+      "merged_files": [
+        "data-44",
+        "data-45"
+      ],
+      "n_source_files": 2,
+      "record_source": "electronic",
+      "paper_slot_ratio": 0.0021,
+      "valid_rows": 476,
+      "split": "holdout",
+      "instances": 163,
+      "positive_rate": 0.1902
+    },
+    {
+      "unit_id": "U32",
+      "merged_files": [
+        "data-46"
+      ],
+      "n_source_files": 1,
+      "record_source": "electronic",
+      "paper_slot_ratio": 0.0033,
+      "valid_rows": 300,
+      "split": "holdout",
+      "instances": 94,
+      "positive_rate": 0.1702
+    },
+    {
+      "unit_id": "U33",
+      "merged_files": [
+        "data-47"
+      ],
+      "n_source_files": 1,
+      "record_source": "electronic",
+      "paper_slot_ratio": 0.0033,
+      "valid_rows": 300,
+      "split": "holdout",
+      "instances": 100,
+      "positive_rate": 0.34
+    },
+    {
+      "unit_id": "U34",
+      "merged_files": [
+        "data-48"
+      ],
+      "n_source_files": 1,
+      "record_source": "electronic",
+      "paper_slot_ratio": 0.0,
+      "valid_rows": 300,
+      "split": "train",
+      "instances": 103,
+      "positive_rate": 0.1748
+    },
+    {
+      "unit_id": "U35",
+      "merged_files": [
+        "data-49",
+        "data-50"
+      ],
+      "n_source_files": 2,
+      "record_source": "electronic",
+      "paper_slot_ratio": 0.0,
+      "valid_rows": 388,
+      "split": "train",
+      "instances": 342,
+      "positive_rate": 0.3655
+    },
+    {
+      "unit_id": "U36",
+      "merged_files": [
+        "data-51",
+        "data-52"
+      ],
+      "n_source_files": 2,
+      "record_source": "electronic",
+      "paper_slot_ratio": 0.0,
+      "valid_rows": 471,
+      "split": "train",
+      "instances": 261,
+      "positive_rate": 0.2797
+    },
+    {
+      "unit_id": "U37",
+      "merged_files": [
+        "data-53"
+      ],
+      "n_source_files": 1,
+      "record_source": "paper",
+      "paper_slot_ratio": 1.0,
+      "valid_rows": 297,
+      "split": "train",
+      "instances": 122,
+      "positive_rate": 0.0902
+    },
+    {
+      "unit_id": "U38",
+      "merged_files": [
+        "data-54"
+      ],
+      "n_source_files": 1,
+      "record_source": "electronic",
+      "paper_slot_ratio": 0.3286,
+      "valid_rows": 779,
+      "split": "holdout",
+      "instances": 361,
+      "positive_rate": 0.1607
+    },
+    {
+      "unit_id": "U39",
+      "merged_files": [
+        "data-55"
+      ],
+      "n_source_files": 1,
+      "record_source": "paper",
+      "paper_slot_ratio": 0.991,
+      "valid_rows": 1327,
+      "split": "train",
+      "instances": 605,
+      "positive_rate": 0.0446
+    },
+    {
+      "unit_id": "U40",
+      "merged_files": [
+        "data-56"
+      ],
+      "n_source_files": 1,
+      "record_source": "paper",
+      "paper_slot_ratio": 0.9666,
+      "valid_rows": 1018,
+      "split": "train",
+      "instances": 498,
+      "positive_rate": 0.1466
+    },
+    {
+      "unit_id": "U41",
+      "merged_files": [
+        "data-57"
+      ],
+      "n_source_files": 1,
+      "record_source": "electronic",
+      "paper_slot_ratio": 0.0,
+      "valid_rows": 130,
+      "split": "train",
+      "instances": 99,
+      "positive_rate": 0.1111
+    },
+    {
+      "unit_id": "U42",
+      "merged_files": [
+        "data-58",
+        "data-59"
+      ],
+      "n_source_files": 2,
+      "record_source": "electronic",
+      "paper_slot_ratio": 0.0,
+      "valid_rows": 436,
+      "split": "train",
+      "instances": 170,
+      "positive_rate": 0.1
+    },
+    {
+      "unit_id": "U43",
+      "merged_files": [
+        "data-60"
+      ],
+      "n_source_files": 1,
+      "record_source": "electronic",
+      "paper_slot_ratio": 0.01,
+      "valid_rows": 300,
+      "split": "train",
+      "instances": 111,
+      "positive_rate": 0.2432
+    },
+    {
+      "unit_id": "U44",
+      "merged_files": [
+        "data-61",
+        "data-62"
+      ],
+      "n_source_files": 2,
+      "record_source": "electronic",
+      "paper_slot_ratio": 0.0073,
+      "valid_rows": 547,
+      "split": "train",
+      "instances": 231,
+      "positive_rate": 0.1558
+    },
+    {
+      "unit_id": "U45",
+      "merged_files": [
+        "data-63"
+      ],
+      "n_source_files": 1,
+      "record_source": "electronic",
+      "paper_slot_ratio": 0.0033,
+      "valid_rows": 300,
+      "split": "train",
+      "instances": 137,
+      "positive_rate": 0.146
+    },
+    {
+      "unit_id": "U46",
+      "merged_files": [
+        "data-64"
+      ],
+      "n_source_files": 1,
+      "record_source": "electronic",
+      "paper_slot_ratio": 0.1512,
+      "valid_rows": 86,
+      "split": "train",
+      "instances": 81,
+      "positive_rate": 0.2716
+    },
+    {
+      "unit_id": "U47",
+      "merged_files": [
+        "data-65"
+      ],
+      "n_source_files": 1,
+      "record_source": "electronic",
+      "paper_slot_ratio": 0.0733,
+      "valid_rows": 1118,
+      "split": "train",
+      "instances": 544,
+      "positive_rate": 0.0386
+    },
+    {
+      "unit_id": "U48",
+      "merged_files": [
+        "data-66"
+      ],
+      "n_source_files": 1,
+      "record_source": "electronic",
+      "paper_slot_ratio": 0.1464,
+      "valid_rows": 239,
+      "split": "train",
+      "instances": 86,
+      "positive_rate": 0.0349
+    },
+    {
+      "unit_id": "U49",
+      "merged_files": [
+        "data-67"
+      ],
+      "n_source_files": 1,
+      "record_source": "electronic",
+      "paper_slot_ratio": 0.0842,
+      "valid_rows": 962,
+      "split": "holdout",
+      "instances": 464,
+      "positive_rate": 0.0517
+    },
+    {
+      "unit_id": "U50",
+      "merged_files": [
+        "data-68"
+      ],
+      "n_source_files": 1,
+      "record_source": "paper",
+      "paper_slot_ratio": 1.0,
+      "valid_rows": 693,
+      "split": "train",
+      "instances": 526,
+      "positive_rate": 0.0361
+    },
+    {
+      "unit_id": "U51",
+      "merged_files": [
+        "data-69"
+      ],
+      "n_source_files": 1,
+      "record_source": "electronic",
+      "paper_slot_ratio": 0.0,
+      "valid_rows": 49,
+      "split": "train",
+      "instances": 48,
+      "positive_rate": 0.0625
+    },
+    {
+      "unit_id": "U52",
+      "merged_files": [
+        "data-70"
+      ],
+      "n_source_files": 1,
+      "record_source": "paper",
+      "paper_slot_ratio": 1.0,
+      "valid_rows": 340,
+      "split": "train",
+      "instances": 108,
+      "positive_rate": 0.0741
+    }
+  ],
+  "feature_dictionary": [
+    {
+      "name": "bg_last",
+      "scenario_min": "K1",
+      "order": 1,
+      "dtype": "float",
+      "unit": "mg/dL",
+      "window": "kejadian BG terakhir < T",
+      "description": "Nilai glukosa darah terakhir yang tercatat ketat sebelum waktu prediksi T.",
+      "ui_min": 20.0,
+      "ui_max": 500.0,
+      "ui_default": 120.0
+    },
+    {
+      "name": "meas_code",
+      "scenario_min": "K1",
+      "order": 2,
+      "dtype": "int",
+      "unit": "kode UCI",
+      "window": "konteks jadwal pada T",
+      "description": "Kode jenis pengukuran glukosa (mis. 58 Pre-breakfast, 60 Pre-lunch, 62 Pre-supper).",
+      "ui_min": 48.0,
+      "ui_max": 64.0,
+      "ui_default": 58.0
+    },
+    {
+      "name": "hour_of_day",
+      "scenario_min": "K1",
+      "order": 3,
+      "dtype": "int",
+      "unit": "jam (0-23)",
+      "window": "waktu prediksi T",
+      "description": "Jam dalam sehari (0–23) saat pengukuran glukosa target T dilakukan.",
+      "ui_min": 0.0,
+      "ui_max": 23.0,
+      "ui_default": 8.0
+    },
+    {
+      "name": "hours_since_last_bg",
+      "scenario_min": "K2",
+      "order": 4,
+      "dtype": "float",
+      "unit": "jam (cap 24)",
+      "window": "min(T - t_bg_last, 24 jam)",
+      "description": "Jarak waktu dalam jam sejak pengukuran glukosa terakhir sebelum T, dibatasi maksimum 24 jam.",
+      "ui_min": 0.1,
+      "ui_max": 24.0,
+      "ui_default": 4.0
+    },
+    {
+      "name": "bg_delta_last",
+      "scenario_min": "K2",
+      "order": 5,
+      "dtype": "float",
+      "unit": "mg/dL",
+      "window": "2 BG terakhir < T",
+      "description": "Selisih antara BG terakhir dengan BG sebelumnya (bg_last - bg_prev2).",
+      "ui_min": -300.0,
+      "ui_max": 300.0,
+      "ui_default": -15.0
+    },
+    {
+      "name": "bg_rate_per_hour",
+      "scenario_min": "K2",
+      "order": 6,
+      "dtype": "float",
+      "unit": "mg/dL/jam",
+      "window": "2 BG terakhir < T",
+      "description": "Laju perubahan glukosa per jam antara dua pengukuran terakhir sebelum T.",
+      "ui_min": -150.0,
+      "ui_max": 150.0,
+      "ui_default": -3.5
+    },
+    {
+      "name": "bg_mean_24h",
+      "scenario_min": "K2",
+      "order": 7,
+      "dtype": "float",
+      "unit": "mg/dL",
+      "window": "[T - 24 jam, T)",
+      "description": "Rata-rata nilai glukosa darah dalam 24 jam terakhir sebelum T.",
+      "ui_min": 30.0,
+      "ui_max": 450.0,
+      "ui_default": 135.0
+    },
+    {
+      "name": "bg_std_24h",
+      "scenario_min": "K2",
+      "order": 8,
+      "dtype": "float",
+      "unit": "mg/dL",
+      "window": "[T - 24 jam, T)",
+      "description": "Standar deviasi glukosa darah dalam 24 jam terakhir sebelum T (variabilitas glikemik).",
+      "ui_min": 0.0,
+      "ui_max": 200.0,
+      "ui_default": 32.0
+    },
+    {
+      "name": "bg_min_24h",
+      "scenario_min": "K2",
+      "order": 9,
+      "dtype": "float",
+      "unit": "mg/dL",
+      "window": "[T - 24 jam, T)",
+      "description": "Nilai glukosa darah minimum dalam 24 jam terakhir sebelum T.",
+      "ui_min": 20.0,
+      "ui_max": 400.0,
+      "ui_default": 92.0
+    },
+    {
+      "name": "bg_max_24h",
+      "scenario_min": "K2",
+      "order": 10,
+      "dtype": "float",
+      "unit": "mg/dL",
+      "window": "[T - 24 jam, T)",
+      "description": "Nilai glukosa darah maksimum dalam 24 jam terakhir sebelum T.",
+      "ui_min": 40.0,
+      "ui_max": 500.0,
+      "ui_default": 195.0
+    },
+    {
+      "name": "bg_count_24h",
+      "scenario_min": "K3",
+      "order": 11,
+      "dtype": "int",
+      "unit": "kali",
+      "window": "[T - 24 jam, T)",
+      "description": "Frekuensi pengukuran glukosa darah dalam 24 jam terakhir sebelum T.",
+      "ui_min": 0.0,
+      "ui_max": 20.0,
+      "ui_default": 4.0
+    },
+    {
+      "name": "hypo_count_24h",
+      "scenario_min": "K3",
+      "order": 12,
+      "dtype": "int",
+      "unit": "kali",
+      "window": "[T - 24 jam, T)",
+      "description": "Jumlah episode glukosa < 70 mg/dL dalam 24 jam terakhir sebelum T.",
+      "ui_min": 0.0,
+      "ui_max": 10.0,
+      "ui_default": 0.0
+    },
+    {
+      "name": "hypo_symptom_24h",
+      "scenario_min": "K3",
+      "order": 13,
+      "dtype": "int",
+      "unit": "kali",
+      "window": "[T - 24 jam, T)",
+      "description": "Jumlah catatan gejala hipoglikemia (kode 65) dalam 24 jam terakhir sebelum T.",
+      "ui_min": 0.0,
+      "ui_max": 10.0,
+      "ui_default": 0.0
+    },
+    {
+      "name": "insulin_reg_24h",
+      "scenario_min": "K3",
+      "order": 14,
+      "dtype": "float",
+      "unit": "unit",
+      "window": "[T - 24 jam, T)",
+      "description": "Total dosis insulin Regular (kode 33) dalam 24 jam terakhir sebelum T.",
+      "ui_min": 0.0,
+      "ui_max": 120.0,
+      "ui_default": 14.0
+    },
+    {
+      "name": "insulin_nph_24h",
+      "scenario_min": "K3",
+      "order": 15,
+      "dtype": "float",
+      "unit": "unit",
+      "window": "[T - 24 jam, T)",
+      "description": "Total dosis insulin NPH (kode 34) dalam 24 jam terakhir sebelum T.",
+      "ui_min": 0.0,
+      "ui_max": 120.0,
+      "ui_default": 20.0
+    },
+    {
+      "name": "insulin_ultralente_24h",
+      "scenario_min": "K3",
+      "order": 16,
+      "dtype": "float",
+      "unit": "unit",
+      "window": "[T - 24 jam, T)",
+      "description": "Total dosis insulin UltraLente (kode 35) dalam 24 jam terakhir sebelum T.",
+      "ui_min": 0.0,
+      "ui_max": 120.0,
+      "ui_default": 0.0
+    },
+    {
+      "name": "hours_since_last_insulin",
+      "scenario_min": "K3",
+      "order": 17,
+      "dtype": "float",
+      "unit": "jam",
+      "window": "T - t_insulin_last (< T)",
+      "description": "Jarak waktu dalam jam sejak pemberian dosis insulin terakhir sebelum T.",
+      "ui_min": 0.0,
+      "ui_max": 168.0,
+      "ui_default": 5.0
+    },
+    {
+      "name": "meal_exercise_events_24h",
+      "scenario_min": "K3",
+      "order": 18,
+      "dtype": "int",
+      "unit": "kejadian",
+      "window": "[T - 24 jam, T)",
+      "description": "Jumlah catatan makan tidak biasa atau aktivitas olahraga (kode 67–71; kode 66 dibuang) dalam 24 jam sebelum T.",
+      "ui_min": 0.0,
+      "ui_max": 15.0,
+      "ui_default": 1.0
+    }
+  ]
+}

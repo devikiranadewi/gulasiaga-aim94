@@ -1,0 +1,12 @@
+# Environment & secrets
+.env
+.env.local
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Node (keep web/dist/ for offline ZIP & single-server deploy)
+web/node_modules/

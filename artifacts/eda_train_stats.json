@@ -1,0 +1,399 @@
+{
+  "meta": {
+    "schema_version": "1.0.0",
+    "generated_at": "2026-12-24T03:44:17Z",
+    "leakage_guard": {
+      "scope": "train_only",
+      "n_units": 42,
+      "holdout_excluded": true
+    }
+  },
+  "kpi": {
+    "train_instances": 10128,
+    "train_positive_rate": 0.1136,
+    "median_bg_mg_dl": 149.0,
+    "iqr_bg_mg_dl": [
+      98.0,
+      209.2
+    ],
+    "electronic_unit_ratio": 0.7143,
+    "mean_missing_24h_pct": 2.87
+  },
+  "target_distribution": [
+    {
+      "label": "Normoglikemia (>= 70 mg/dL)",
+      "class_id": 0,
+      "count": 8977,
+      "pct": 88.64
+    },
+    {
+      "label": "Hipoglikemia (< 70 mg/dL)",
+      "class_id": 1,
+      "count": 1151,
+      "pct": 11.36
+    }
+  ],
+  "glucose_by_hour": [
+    {
+      "hour": 0,
+      "count": 26,
+      "q25": 69.8,
+      "median": 151.0,
+      "q75": 179.8,
+      "hypo_rate": 0.2692
+    },
+    {
+      "hour": 1,
+      "count": 20,
+      "q25": 46.0,
+      "median": 84.5,
+      "q75": 185.0,
+      "hypo_rate": 0.45
+    },
+    {
+      "hour": 2,
+      "count": 18,
+      "q25": 38.8,
+      "median": 52.5,
+      "q75": 56.2,
+      "hypo_rate": 0.8889
+    },
+    {
+      "hour": 3,
+      "count": 22,
+      "q25": 46.2,
+      "median": 67.5,
+      "q75": 189.2,
+      "hypo_rate": 0.5455
+    },
+    {
+      "hour": 4,
+      "count": 31,
+      "q25": 65.5,
+      "median": 126.0,
+      "q75": 180.5,
+      "hypo_rate": 0.2903
+    },
+    {
+      "hour": 5,
+      "count": 253,
+      "q25": 99.0,
+      "median": 161.0,
+      "q75": 240.0,
+      "hypo_rate": 0.0909
+    },
+    {
+      "hour": 6,
+      "count": 469,
+      "q25": 102.0,
+      "median": 171.0,
+      "q75": 240.0,
+      "hypo_rate": 0.0874
+    },
+    {
+      "hour": 7,
+      "count": 776,
+      "q25": 118.0,
+      "median": 165.5,
+      "q75": 213.2,
+      "hypo_rate": 0.0619
+    },
+    {
+      "hour": 8,
+      "count": 1161,
+      "q25": 105.0,
+      "median": 148.0,
+      "q75": 210.0,
+      "hypo_rate": 0.0749
+    },
+    {
+      "hour": 9,
+      "count": 130,
+      "q25": 103.2,
+      "median": 179.5,
+      "q75": 263.0,
+      "hypo_rate": 0.0846
+    },
+    {
+      "hour": 10,
+      "count": 68,
+      "q25": 75.2,
+      "median": 170.0,
+      "q75": 247.0,
+      "hypo_rate": 0.2206
+    },
+    {
+      "hour": 11,
+      "count": 525,
+      "q25": 72.0,
+      "median": 121.0,
+      "q75": 190.0,
+      "hypo_rate": 0.2343
+    },
+    {
+      "hour": 12,
+      "count": 1425,
+      "q25": 91.0,
+      "median": 136.0,
+      "q75": 194.0,
+      "hypo_rate": 0.1319
+    },
+    {
+      "hour": 13,
+      "count": 183,
+      "q25": 86.5,
+      "median": 136.0,
+      "q75": 192.0,
+      "hypo_rate": 0.1475
+    },
+    {
+      "hour": 14,
+      "count": 77,
+      "q25": 97.0,
+      "median": 146.0,
+      "q75": 195.0,
+      "hypo_rate": 0.0909
+    },
+    {
+      "hour": 15,
+      "count": 75,
+      "q25": 93.0,
+      "median": 165.0,
+      "q75": 234.5,
+      "hypo_rate": 0.1467
+    },
+    {
+      "hour": 16,
+      "count": 334,
+      "q25": 96.2,
+      "median": 144.0,
+      "q75": 216.8,
+      "hypo_rate": 0.1437
+    },
+    {
+      "hour": 17,
+      "count": 529,
+      "q25": 89.0,
+      "median": 142.0,
+      "q75": 199.0,
+      "hypo_rate": 0.1399
+    },
+    {
+      "hour": 18,
+      "count": 1500,
+      "q25": 107.8,
+      "median": 153.0,
+      "q75": 208.0,
+      "hypo_rate": 0.0873
+    },
+    {
+      "hour": 19,
+      "count": 174,
+      "q25": 103.2,
+      "median": 154.0,
+      "q75": 213.0,
+      "hypo_rate": 0.0805
+    },
+    {
+      "hour": 20,
+      "count": 279,
+      "q25": 66.0,
+      "median": 94.0,
+      "q75": 153.5,
+      "hypo_rate": 0.2796
+    },
+    {
+      "hour": 21,
+      "count": 350,
+      "q25": 91.2,
+      "median": 151.0,
+      "q75": 214.8,
+      "hypo_rate": 0.14
+    },
+    {
+      "hour": 22,
+      "count": 1421,
+      "q25": 112.0,
+      "median": 160.0,
+      "q75": 216.0,
+      "hypo_rate": 0.0704
+    },
+    {
+      "hour": 23,
+      "count": 282,
+      "q25": 112.2,
+      "median": 162.0,
+      "q75": 201.8,
+      "hypo_rate": 0.0816
+    }
+  ],
+  "glucose_by_measurement_type": [
+    {
+      "code": 48,
+      "label": "Unspecified (48)",
+      "count": 1427,
+      "min_whisker": 62.3,
+      "q25": 113.0,
+      "median": 159.0,
+      "q75": 207.5,
+      "max_whisker": 309.0,
+      "hypo_rate": 0.0673
+    },
+    {
+      "code": 57,
+      "label": "Unspecified (57)",
+      "count": 742,
+      "min_whisker": 40.0,
+      "q25": 77.2,
+      "median": 145.5,
+      "q75": 227.8,
+      "max_whisker": 347.9,
+      "hypo_rate": 0.2156
+    },
+    {
+      "code": 58,
+      "label": "Pre-breakfast",
+      "count": 2628,
+      "min_whisker": 60.3,
+      "q25": 107.0,
+      "median": 158.0,
+      "q75": 219.0,
+      "max_whisker": 309.7,
+      "hypo_rate": 0.0731
+    },
+    {
+      "code": 59,
+      "label": "Post-breakfast",
+      "count": 12,
+      "min_whisker": 80.7,
+      "q25": 166.5,
+      "median": 222.0,
+      "q75": 246.0,
+      "max_whisker": 307.1,
+      "hypo_rate": 0.0
+    },
+    {
+      "code": 60,
+      "label": "Pre-lunch",
+      "count": 2139,
+      "min_whisker": 49.0,
+      "q25": 85.0,
+      "median": 133.0,
+      "q75": 189.0,
+      "max_whisker": 296.0,
+      "hypo_rate": 0.1566
+    },
+    {
+      "code": 61,
+      "label": "Post-lunch",
+      "count": 57,
+      "min_whisker": 103.2,
+      "q25": 171.0,
+      "median": 227.0,
+      "q75": 306.0,
+      "max_whisker": 433.6,
+      "hypo_rate": 0.0351
+    },
+    {
+      "code": 62,
+      "label": "Pre-supper",
+      "count": 2370,
+      "min_whisker": 55.5,
+      "q25": 102.0,
+      "median": 150.0,
+      "q75": 205.0,
+      "max_whisker": 298.5,
+      "hypo_rate": 0.0979
+    },
+    {
+      "code": 63,
+      "label": "Post-supper",
+      "count": 115,
+      "min_whisker": 49.0,
+      "q25": 122.0,
+      "median": 200.0,
+      "q75": 257.0,
+      "max_whisker": 323.0,
+      "hypo_rate": 0.087
+    },
+    {
+      "code": 64,
+      "label": "Pre-snack",
+      "count": 638,
+      "min_whisker": 47.0,
+      "q25": 78.0,
+      "median": 125.0,
+      "q75": 203.8,
+      "max_whisker": 312.3,
+      "hypo_rate": 0.1944
+    }
+  ],
+  "record_source_breakdown": [
+    {
+      "source": "electronic",
+      "label": "Pencatat Elektronik",
+      "n_units": 30,
+      "n_instances": 6602,
+      "hypo_rate": 0.1294
+    },
+    {
+      "source": "paper",
+      "label": "Catatan Kertas",
+      "n_units": 12,
+      "n_instances": 3526,
+      "hypo_rate": 0.0842
+    }
+  ],
+  "missingness_24h": [
+    {
+      "feature": "bg_mean_24h",
+      "scenario": "K2",
+      "missing_pct": 0.0
+    },
+    {
+      "feature": "bg_std_24h",
+      "scenario": "K2",
+      "missing_pct": 0.41
+    },
+    {
+      "feature": "bg_min_24h",
+      "scenario": "K2",
+      "missing_pct": 0.0
+    },
+    {
+      "feature": "bg_max_24h",
+      "scenario": "K2",
+      "missing_pct": 0.0
+    },
+    {
+      "feature": "bg_rate_per_hour",
+      "scenario": "K2",
+      "missing_pct": 2.01
+    },
+    {
+      "feature": "insulin_reg_24h",
+      "scenario": "K3",
+      "missing_pct": 5.86
+    },
+    {
+      "feature": "insulin_nph_24h",
+      "scenario": "K3",
+      "missing_pct": 5.86
+    },
+    {
+      "feature": "insulin_ultralente_24h",
+      "scenario": "K3",
+      "missing_pct": 5.86
+    },
+    {
+      "feature": "hours_since_last_insulin",
+      "scenario": "K3",
+      "missing_pct": 5.86
+    }
+  ],
+  "editorial_notes": [
+    "Seluruh visualisasi dan statistik EDA dihitung murni pada 42 unit pasien latih; 10 unit holdout dikunci penuh untuk mencegah kebocoran informasi.",
+    "Catatan kertas menggunakan slot jam logis tetap (08:00, 12:00, 18:00, 22:00) dan memiliki frekuensi pencatatan lebih jarang dibanding perangkat elektronik.",
+    "Missingness pada fitur variabilitas 24 jam (bg_std_24h) dan insulin 24 jam mencerminkan sifat alami catatan klinis harian yang jarang (sparse clinical logs)."
+  ]
+}
